@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groei - Aplikasi Pemesanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* CSS Tambahan */
+        /* Sembunyikan semua halaman secara default */
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        /* Tampilkan halaman yang aktif */
+        .page.active {
+            display: block;
+        }
+
+        /* Animasi Sederhana */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Custom scrollbar (opsional) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f97316; /* Warna oranye */
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 font-sans">
+
+    <div id="app-container" class="max-w-md mx-auto h-screen bg-white shadow-lg overflow-y-auto">
+
+        <div class="page active" id="page-splash">
+            <div class="flex items-center justify-center h-full bg-gradient-to-b from-orange-500 to-orange-400 relative overflow-hidden">
+                <svg class="absolute top-1/2 -translate-y-1/2 w-full h-auto text-white" viewBox="0 0 100 50" preserveAspectRatio="none">
+                    <path d="M0 25 Q 25 10, 50 25 T 100 25" fill="currentColor" />
+                    <path d="M0 25 Q 25 40, 50 25 T 100 25" fill="currentColor" opacity="0.5" />
+                </svg>
+                <div class="relative z-10 p-5 bg-white rounded-full shadow-2xl">
+                    <i class="fa-solid fa-utensils fa-3x text-orange-500"></i> </div>
+            </div>
+        </div>
+
+        <div class="page" id="page-login">
+            <div class="p-6 h-full flex flex-col justify-center">
+                <div class="text-center mb-10">
+                    <div class="inline-block p-5 bg-gradient-to-br from-orange-400 to-red-500 rounded-full shadow-lg">
+                        <i class="fa-solid fa-user fa-3x text-white"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold text-orange-600 mt-4">Login</h1>
+                </div>
+
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-envelope text-gray-400"></i>
+                            </span>
+                            <input type="email" id="login-email" placeholder="Masukkan Email Kamu" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-lock text-gray-400"></i>
+                            </span>
+                            <input type="password" id="login-password" placeholder="Masukkan Pasword Kamu" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 rounded-lg shadow-lg transform transition hover:scale-105">
+                        Selanjutnya
+                    </button>
+                </form>
+
+                <div class="text-center my-6">
+                    <span class="text-gray-500">atau</span>
+                </div>
+
+                <button id="login-tamu-btn" class="w-full bg-white border border-orange-500 text-orange-500 font-bold py-3 rounded-lg transform transition hover:bg-orange-50">
+                    Login sebagai tamu
+                </button>
+
+                <p class="text-center mt-6 text-sm">
+                    Belum punya akun? 
+                    <a href="#" id="goto-register-btn" class="font-semibold text-orange-600 hover:underline">
+                        Register di sini
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="page" id="page-register">
+            <div class="p-6 h-full flex flex-col justify-center">
+                <div class="text-center mb-10">
+                    <div class="inline-block p-5 bg-gradient-to-br from-orange-400 to-red-500 rounded-full shadow-lg">
+                        <i class="fa-solid fa-user-plus fa-3x text-white"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold text-orange-600 mt-4">Register</h1>
+                </div>
+
+                <form id="register-form">
+                    <div class="mb-4">
+                        <label for="register-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-envelope text-gray-400"></i>
+                            </span>
+                            <input type="email" id="register-email" placeholder="Masukkan Email Kamu" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="register-password" class="block text-sm font-medium text-gray-700 mb-1">Password</Slabel>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-lock text-gray-400"></i>
+                            </span>
+                            <input type="password" id="register-password" placeholder="Masukkan Pasword Kamu" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 rounded-lg shadow-lg transform transition hover:scale-105">
+                        Selanjutnya
+                    </button>
+                </form>
+
+                <p class="text-center mt-6 text-sm">
+                    Sudah punya akun? 
+                    <a href="#" id="goto-login-btn" class="font-semibold text-orange-600 hover:underline">
+                        Login di sini
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="page" id="page-main">
+            <header class="p-4 bg-gradient-to-r from-orange-500 to-red-500 text-white flex justify-between items-center sticky top-0 z-10">
+                <h1 class="text-xl font-bold">Groei</h1>
+                <div>
+                    <button class="mr-2"><i class="fa-solid fa-search"></i></button>
+                    <button><i class="fa-solid fa-bars"></i></button>
+                </div>
+            </header>
+
+            <main class="pb-24"> <div class="h-48 bg-gray-300 m-4 rounded-lg overflow-hidden">
+                    <img src="https://placehold.co/600x400/f97316/white?text=Promo+Katsu" alt="Promo Katsu" class="w-full h-full object-cover">
+                    <div class="relative -top-6 text-center">
+                        <span class="inline-block w-6 h-2 bg-orange-500 rounded-full mr-1"></span>
+                        <span class="inline-block w-2 h-2 bg-white rounded-full mr-1"></span>
+                        <span class="inline-block w-2 h-2 bg-white rounded-full mr-1"></span>
+                    </div>
+                </div>
+
+                <div class="mx-4">
+                    <button class="w-full bg-orange-100 text-orange-700 font-semibold py-3 rounded-lg border border-orange-200">
+                        Meja no: 14
+                    </button>
+                </div>
+
+                <section class="mt-6 px-4">
+                    <h2 class="text-lg font-bold text-gray-800 mb-3">Kategori</h2>
+                    <div class="flex justify-between text-center">
+                        <div class="w-1/4">
+                            <button class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
+                                <img src="https://placehold.co/100x100/f87171/white?text=Hot" class="w-10 h-10 rounded-full">
+                            </button>
+                            <span class="text-sm mt-1 block">Hot Plate</span>
+                        </div>
+                        <div class="w-1/4">
+                            <button class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
+                                <img src="https://placehold.co/100x100/c084fc/white?text=Coffee" class="w-10 h-10 rounded-full">
+                            </button>
+                            <span class="text-sm mt-1 block">Coffee</span>
+                        </div>
+                        <div class="w-1/4">
+                            <button class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
+                                <img src="https://placehold.co/100x100/60a5fa/white?text=Tea" class="w-10 h-10 rounded-full">
+                            </button>
+                            <span class="text-sm mt-1 block">Tea</span>
+                        </div>
+                        <div class="w-1/4">
+                            <button class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto">
+                                <img src="https://placehold.co/100x100/34d399/white?text=Drink" class="w-10 h-10 rounded-full">
+                            </button>
+                            <span class="text-sm mt-1 block">Mocktail</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="mt-6 px-4">
+                    <h2 class="text-lg font-bold text-gray-800 mb-3">Rekomendasi buat kamu</h2>
+                    <div class="space-y-3">
+                        <div class="flex items-center bg-orange-50 p-3 rounded-lg shadow-sm">
+                            <img src="https://placehold.co/100x100/fb923c/white?text=French+Press" alt="French Press" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="ml-3 flex-1">
+                                <h3 class="font-bold">French Press</h3>
+                                <p class="text-sm text-gray-600">ENAK BANGET CUY</p>
+                                <span class="font-semibold text-orange-600">Rp 25.000</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-orange-500 text-white w-8 h-8 rounded-full text-lg" data-name="French Press" data-price="25000" data-img="https://placehold.co/100x100/fb923c/white?text=French+Press" data-desc="ENAK BANGET CUY">+</button>
+                        </div>
+                        <div class="flex items-center bg-orange-50 p-3 rounded-lg shadow-sm">
+                            <img src="https://placehold.co/100x100/fb923c/white?text=Black+Coffe" alt="Black Coffe" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="ml-3 flex-1">
+                                <h3 class="font-bold">Black Coffe</h3>
+                                <p class="text-sm text-gray-600">Kopi hitam mantap</p>
+                                <span class="font-semibold text-orange-600">Rp 15.000</span>
+                            </div>
+                            <button class="add-to-cart-btn bg-orange-500 text-white w-8 h-8 rounded-full text-lg" data-name="Black Coffe" data-price="15000" data-img="https://placehold.co/100x100/fb923c/white?text=Black+Coffe" data-desc="Kopi hitam mantap">+</button>
+                        </div>
+                    </div>
+                    <button id="goto-menu-btn" class="w-full mt-4 text-orange-600 font-semibold py-2">Lihat semua menu...</button>
+                </section>
+            </main>
+
+            <div id="order-bar" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-t-2xl shadow-lg transform translate-y-full transition-transform">
+                <button id="goto-cart-btn-bar" class="w-full flex justify-between items-center">
+                    <span class="font-semibold">
+                        Total Pesanan : <span id="cart-count-bar">0</span>
+                    </span>
+                    <span class="font-bold" id="cart-total-bar">Rp 0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="page" id="page-cart">
+            <header class="p-4 bg-white flex items-center sticky top-0 z-10 shadow-sm">
+                <button id="back-from-cart" class="text-orange-500 text-xl"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="text-xl font-bold text-gray-800 text-center flex-1">Pesanan</h1>
+            </header>
+
+            <div class="p-4 space-y-4">
+                <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                    <span>Tipe Pemesanan:</span>
+                    <button class="font-semibold text-orange-600">
+                        Makan di tempat <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <button class="flex-1 bg-orange-100 text-orange-700 font-semibold py-3 rounded-lg">Meja no: 14</button>
+                    <button id="goto-menu-from-cart" class="flex-1 border border-orange-500 text-orange-500 font-semibold py-3 rounded-lg">
+                        + Tambah menu
+                    </button>
+                </div>
+            </div>
+
+            <div id="cart-items-container" class="p-4 space-y-3">
+                <div class="flex items-center bg-orange-50 p-3 rounded-lg shadow-sm">
+                    <img src="https://placehold.co/100x100/fb923c/white?text=French+Press" alt="French Press" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="ml-3 flex-1">
+                        <h3 class="font-bold">French Press</h3>
+                        <p class="text-sm text-gray-600">ENAK BANGET CUY</p>
+                        <span class="font-semibold text-orange-600">Rp 25.000</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button class="bg-red-500 text-white w-7 h-7 rounded-full text-lg">-</button>
+                        <span class="font-bold text-lg">1</span>
+                        <button class="bg-orange-500 text-white w-7 h-7 rounded-full text-lg">+</button>
+                    </div>
+                </div>
+                </div>
+            
+            <div id="cart-empty-msg" class="p-10 text-center text-gray-500 hidden">
+                <i class="fa-solid fa-cart-shopping fa-3x mb-4"></i>
+                <p>Keranjang Anda masih kosong...</p>
+            </div>
+
+
+            <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-white border-t border-gray-200">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-gray-600 font-medium">Total Pembayaran</span>
+                    <span id="cart-total-footer" class="text-2xl font-bold text-gray-800">Rp0</span>
+                </div>
+                <button id="goto-payment-btn" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 rounded-lg shadow-lg">
+                    Bayar Sekarang
+                </button>
+            </footer>
+        </div>
+        
+        <div class="page" id="page-menu">
+            <header class="p-4 bg-white flex items-center sticky top-0 z-10 shadow-sm">
+                <button id="back-from-menu" class="text-orange-500 text-xl"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="relative flex-1 mx-4">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                        <i class="fa-solid fa-search text-gray-400"></i>
+                    </span>
+                    <input type="text" placeholder="Pencarian" class="w-full pl-10 pr-4 py-2 bg-gray-100 rounded-lg focus:outline-none">
+                </div>
+            </header>
+
+            <main class="p-4 pb-24">
+                <h1 class="text-2xl font-bold mb-4">Semua Menu</h1>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <img src="https://placehold.co/200x200/fb923c/white?text=Black+Coffe" alt="Black Coffe" class="w-full h-32 rounded-t-lg object-cover">
+                        <div class="p-3">
+                            <h3 class="font-bold">Black Coffe</h3>
+                            <span class="text-sm font-semibold text-orange-600">Rp 15.000</span>
+                            <button class="add-to-cart-btn w-full mt-2 border border-orange-500 text-orange-500 font-semibold py-1.5 rounded-lg text-sm" data-name="Black Coffe" data-price="15000" data-img="https://placehold.co/200x200/fb923c/white?text=Black+Coffe" data-desc="Kopi hitam mantap">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <img src="https://placehold.co/200x200/fb923c/white?text=French+Press" alt="French Press" class="w-full h-32 rounded-t-lg object-cover">
+                        <div class="p-3">
+                            <h3 class="font-bold">French Press</h3>
+                            <span class="text-sm font-semibold text-orange-600">Rp 25.000</span>
+                            <button class="add-to-cart-btn w-full mt-2 border border-orange-500 text-orange-500 font-semibold py-1.5 rounded-lg text-sm" data-name="French Press" data-price="25000" data-img="https://placehold.co/200x200/fb923c/white?text=French+Press" data-desc="ENAK BANGET CUY">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <img src="https://placehold.co/200x200/f87171/white?text=Katsu" alt="Katsu" class="w-full h-32 rounded-t-lg object-cover">
+                        <div class="p-3">
+                            <h3 class="font-bold">Chicken Katsu</h3>
+                            <span class="text-sm font-semibold text-orange-600">Rp 30.000</span>
+                            <button class="add-to-cart-btn w-full mt-2 border border-orange-500 text-orange-500 font-semibold py-1.5 rounded-lg text-sm" data-name="Chicken Katsu" data-price="30000" data-img="https://placehold.co/200x200/f87171/white?text=Katsu" data-desc="Katsu ayam renyah">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <img src="https://placehold.co/200x200/34d399/white?text=Mocktail" alt="Mocktail" class="w-full h-32 rounded-t-lg object-cover">
+                        <div class="p-3">
+                            <h3 class="font-bold">Sunrise Mocktail</h3>
+                            <span class="text-sm font-semibold text-orange-600">Rp 22.000</span>
+                            <button class="add-to-cart-btn w-full mt-2 border border-orange-500 text-orange-500 font-semibold py-1.5 rounded-lg text-sm" data-name="Sunrise Mocktail" data-price="22000" data-img="https://placehold.co/200x200/34d399/white?text=Mocktail" data-desc="Minuman segar">
+                                + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div class="page" id="page-payment">
+            <header class="p-4 bg-white flex items-center sticky top-0 z-10 shadow-sm">
+                <button id="back-from-payment" class="text-orange-500 text-xl"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="text-xl font-bold text-gray-800 text-center flex-1">Pembayaran</h1>
+            </header>
+
+            <main class="p-4 pb-24">
+                <div class="flex items-center justify-between p-3 border border-gray-200 rounded-lg">
+                    <span>Tipe Pemesanan:</span>
+                    <button class="font-semibold text-orange-600">
+                        Makan di tempat <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </button>
+                </div>
+                <div class="mt-4">
+                     <button class="w-full bg-orange-100 text-orange-700 font-semibold py-3 rounded-lg">Meja no: 14</button>
+                </div>
+
+                <form id="payment-form" class="mt-6 space-y-4">
+                    <div>
+                        <label for="payment-name" class="block text-sm font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-user text-gray-400"></i>
+                            </span>
+                            <input type="text" id="payment-name" placeholder="Masukkan nama lengkap" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                     <div>
+                        <label for="payment-phone" class="block text-sm font-medium text-gray-700 mb-1">Nomor Ponsel</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-phone text-gray-400"></i>
+                            </span>
+                            <input type="tel" id="payment-phone" placeholder="Masukkan nomor ponsel" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                     <div>
+                        <label for="payment-email" class="block text-sm font-medium text-gray-700 mb-1">Kirim struk ke email</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                                <i class="fa-solid fa-envelope text-gray-400"></i>
+                            </span>
+                            <input type="email" id="payment-email" placeholder="Masukkan email kamu" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="mt-6">
+                    <h3 class="text-sm font-medium text-gray-700 mb-2">Informasi Pemesanan</h3>
+                    <div class="flex gap-4">
+                        <button id="goto-qris-btn" class="flex-1 bg-orange-500 text-white font-bold py-3 rounded-lg">
+                            Pembayaran Online
+                        </button>
+                        <button id="pay-cash-btn" class="flex-1 bg-white border border-orange-500 text-orange-500 font-bold py-3 rounded-lg">
+                            Bayar di Kasir
+                        </button>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer class="fixed bottom-0 left-0 right-0 max-w-md mx-auto p-4 bg-white border-t border-gray-200">
+                <div class="flex justify-between items-center mb-3">
+                    <span class="text-gray-600 font-medium">Total Pembayaran</span>
+                    <span id="payment-total-footer" class="text-2xl font-bold text-gray-800">Rp0</span>
+                </div>
+                <button id="confirm-payment-btn" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold py-3 rounded-lg shadow-lg">
+                    Bayar Sekarang
+                </button>
+            </footer>
+        </div>
+
+        <div class="page" id="page-qris">
+            <header class="p-4 bg-white flex items-center sticky top-0 z-10 shadow-sm">
+                <button id="back-from-qris" class="text-orange-500 text-xl"><i class="fa-solid fa-arrow-left"></i></button>
+                <h1 class="text-xl font-bold text-gray-800 text-center flex-1">QRIS</h1>
+            </header>
+
+            <main class="p-4 text-center">
+                <p class="text-gray-600">Selesaikan pembayaran dalam waktu</p>
+                <h2 id="qris-timer" class="text-4xl font-bold text-orange-600 my-2">10:00</h2>
+                
+                <div class="my-6">
+                    <img src="https://placehold.co/300x400/e0e0e0/333?text=Contoh+QRIS" alt="QRIS Code" class="mx-auto border-4 border-gray-300 rounded-lg">
+                </div>
+
+                <button class="w-full border border-orange-500 text-orange-500 font-bold py-3 rounded-lg">
+                    Download QR
+                </button>
+
+                <div class="mt-6 p-4 border border-gray-200 rounded-lg text-left">
+                    <h3 class="font-bold text-lg mb-3">Rincian Pembayaran</h3>
+                    <div id="qris-details" class="space-y-2 text-sm text-gray-700">
+                        </div>
+                    <hr class="my-3">
+                    <div class="flex justify-between font-bold text-base">
+                        <span>Total</span>
+                        <span id="qris-total">Rp0</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+    </div> <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-sm w-full text-center">
+            <h3 id="modal-title" class="text-lg font-bold mb-4">Notifikasi</h3>
+            <p id="modal-message" class="mb-6"></p>
+            <button id="modal-close-btn" class="w-full bg-orange-500 text-white font-bold py-2 px-4 rounded-lg">
+                OK
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // === STATE APLIKASI (Simulasi Database) ===
+            let cart = []; // Keranjang belanja
+            let activePage = 'page-splash'; // Halaman yang sedang aktif
+            const pageHistory = ['page-splash']; // Riwayat halaman untuk tombol kembali
+
+            // === ELEMEN UI ===
+            const pages = document.querySelectorAll('.page');
+            const orderBar = document.getElementById('order-bar');
+            const cartCountBar = document.getElementById('cart-count-bar');
+            const cartTotalBar = document.getElementById('cart-total-bar');
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartTotalFooter = document.getElementById('cart-total-footer');
+            const paymentTotalFooter = document.getElementById('payment-total-footer');
+            const cartEmptyMsg = document.getElementById('cart-empty-msg');
+            const qrisDetails = document.getElementById('qris-details');
+            const qrisTotal = document.getElementById('qris-total');
+            const modal = document.getElementById('modal');
+            const modalMessage = document.getElementById('modal-message');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+
+            // === FUNGSI INTI ===
+
+            /**
+             * Menampilkan notifikasi modal kustom.
+             * @param {string} message - Pesan yang ingin ditampilkan.
+             */
+            function showModal(message) {
+                modalMessage.textContent = message;
+                modal.classList.remove('hidden');
+            }
+
+            /**
+             * Menutup modal.
+             */
+            function closeModal() {
+                modal.classList.add('hidden');
+            }
+
+            /**
+             * Berpindah ke halaman yang dituju.
+             * @param {string} pageId - ID dari elemen halaman yang ingin ditampilkan.
+             * @param {boolean} [isBack=false] - Apakah ini navigasi "kembali"?
+             */
+            function navigateTo(pageId, isBack = false) {
+                // Sembunyikan halaman saat ini
+                const currentPage = document.getElementById(activePage);
+                if (currentPage) {
+                    currentPage.classList.remove('active');
+                }
+                
+                // Tampilkan halaman baru
+                const nextPage = document.getElementById(pageId);
+                if (nextPage) {
+                    nextPage.classList.add('active');
+                    activePage = pageId;
+
+                    if (!isBack) {
+                        pageHistory.push(pageId);
+                    }
+                } else {
+                    console.error(`Halaman dengan ID "${pageId}" tidak ditemukan.`);
+                    return;
+                }
+
+                // Tampilkan/sembunyikan bar order
+                if (pageId === 'page-main' || pageId === 'page-menu') {
+                    if(cart.length > 0) {
+                        orderBar.classList.remove('translate-y-full');
+                    }
+                } else {
+                    orderBar.classList.add('translate-y-full');
+                }
+
+                // Update data saat pindah halaman
+                if (pageId === 'page-cart') {
+                    updateCartDisplay();
+                }
+                if (pageId === 'page-payment') {
+                    updatePaymentDisplay();
+                }
+                if (pageId === 'page-qris') {
+                    updateQrisDisplay();
+                }
+            }
+            
+            /**
+             * Fungsi untuk navigasi "kembali".
+             */
+            function navigateBack() {
+                if (pageHistory.length > 1) {
+                    pageHistory.pop(); // Hapus halaman saat ini
+                    const previousPageId = pageHistory[pageHistory.length - 1]; // Ambil halaman sebelumnya
+                    navigateTo(previousPageId, true); // Navigasi kembali
+                } else {
+                    // Jika tidak ada riwayat, kembali ke login
+                    navigateTo('page-login');
+                }
+            }
+
+
+            /**
+             * Menambahkan item ke keranjang.
+             * @param {Event} e - Event klik dari tombol.
+             */
+            function addToCart(e) {
+                const button = e.currentTarget;
+                const item = {
+                    id: button.dataset.name, // Gunakan nama sebagai ID unik
+                    name: button.dataset.name,
+                    price: parseInt(button.dataset.price),
+                    quantity: 1,
+                    image: button.dataset.img,
+                    desc: button.dataset.desc
+                };
+
+                // Cek jika item sudah ada
+                const existingItem = cart.find(cartItem => cartItem.id === item.id);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push(item);
+                }
+
+                showModal(`${item.name} telah ditambahkan ke keranjang!`);
+                updateCartSummary();
+            }
+            
+            /**
+             * Mengubah kuantitas item di keranjang.
+             * @param {string} itemId - ID (nama) dari item.
+             * @param {number} change - Jumlah perubahan (+1 atau -1).
+             */
+            function updateCartQuantity(itemId, change) {
+                const itemIndex = cart.findIndex(item => item.id === itemId);
+                if (itemIndex === -1) return;
+                
+                cart[itemIndex].quantity += change;
+
+                // Jika kuantitas 0 atau kurang, hapus item dari keranjang
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+
+                updateCartDisplay(); // Update tampilan halaman keranjang
+                updateCartSummary(); // Update bar bawah
+            }
+
+
+            /**
+             * Update ringkasan keranjang (bar bawah).
+             */
+            function updateCartSummary() {
+                if (cart.length === 0) {
+                    orderBar.classList.add('translate-y-full');
+                    return;
+                }
+                
+                orderBar.classList.remove('translate-y-full');
+                
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+                cartCountBar.textContent = totalItems;
+                cartTotalBar.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            }
+
+            /**
+             * Update tampilan di halaman keranjang (page-cart).
+             */
+            function updateCartDisplay() {
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotalFooter.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = ''; // Kosongkan
+                    cartEmptyMsg.classList.remove('hidden');
+                    return;
+                }
+                
+                cartEmptyMsg.classList.add('hidden');
+                cartItemsContainer.innerHTML = ''; // Kosongkan dulu
+
+                cart.forEach(item => {
+                    cartItemsContainer.innerHTML += `
+                        <div class="flex items-center bg-orange-50 p-3 rounded-lg shadow-sm">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                            <div class="ml-3 flex-1">
+                                <h3 class="font-bold">${item.name}</h3>
+                                <p class="text-sm text-gray-600">${item.desc}</p>
+                                <span class="font-semibold text-orange-600">Rp ${item.price.toLocaleString('id-ID')}</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <button class="cart-quantity-btn bg-red-500 text-white w-7 h-7 rounded-full text-lg" data-id="${item.id}" data-change="-1">-</button>
+                                <span class="font-bold text-lg">${item.quantity}</span>
+                                <button class="cart-quantity-btn bg-orange-500 text-white w-7 h-7 rounded-full text-lg" data-id="${item.id}" data-change="1">+</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            /**
+             * Update total di halaman pembayaran.
+             */
+            function updatePaymentDisplay() {
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                paymentTotalFooter.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+            }
+            
+            /**
+             * Update rincian & total di halaman QRIS.
+             */
+             function updateQrisDisplay() {
+                let totalPrice = 0;
+                qrisDetails.innerHTML = ''; // Kosongkan
+                
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    totalPrice += itemTotal;
+                    qrisDetails.innerHTML += `
+                        <div class="flex justify-between">
+                            <span>${item.name} (x${item.quantity})</span>
+                            <span>Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                });
+
+                qrisTotal.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+                
+                // Mulai timer (contoh 10 menit)
+                startQrisTimer(600); 
+             }
+             
+             let qrisTimerInterval;
+             function startQrisTimer(durationInSeconds) {
+                clearInterval(qrisTimerInterval); // Hentikan timer sebelumnya jika ada
+                let timer = durationInSeconds;
+                const timerElement = document.getElementById('qris-timer');
+                
+                qrisTimerInterval = setInterval(() => {
+                    let minutes = parseInt(timer / 60, 10);
+                    let seconds = parseInt(timer % 60, 10);
+                    
+                    minutes = minutes < 10 ? "0" + minutes : minutes;
+                    seconds = seconds < 10 ? "0" + seconds : seconds;
+                    
+                    timerElement.textContent = minutes + ":" + seconds;
+                    
+                    if (--timer < 0) {
+                        clearInterval(qrisTimerInterval);
+                        timerElement.textContent = "Waktu Habis";
+                        showModal("Waktu pembayaran habis, silakan ulangi.");
+                        navigateTo('page-payment');
+                    }
+                }, 1000);
+             }
+
+
+            // === EVENT LISTENERS ===
+
+            // --- Navigasi Otomatis Splash Screen ---
+            setTimeout(() => {
+                navigateTo('page-login');
+            }, 3000); // Pindah ke login setelah 3 detik
+
+            // --- Modal ---
+            modalCloseBtn.addEventListener('click', closeModal);
+
+            // --- Halaman Login (page-login) ---
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault(); // Mencegah form submit
+                // SIMULASI: Login berhasil
+                console.log('Login berhasil (simulasi)');
+                navigateTo('page-main');
+            });
+            document.getElementById('login-tamu-btn').addEventListener('click', () => {
+                navigateTo('page-main');
+            });
+            document.getElementById('goto-register-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo('page-register');
+            });
+
+            // --- Halaman Register (page-register) ---
+            document.getElementById('register-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                // SIMULASI: Register berhasil
+                console.log('Register berhasil (simulasi)');
+                showModal('Registrasi berhasil! Silakan login.');
+                navigateTo('page-login');
+            });
+            document.getElementById('goto-login-btn').addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateTo('page-login');
+            });
+
+            // --- Halaman Utama (page-main) ---
+            document.getElementById('goto-menu-btn').addEventListener('click', () => {
+                navigateTo('page-menu');
+            });
+            document.getElementById('goto-cart-btn-bar').addEventListener('click', () => {
+                navigateTo('page-cart');
+            });
+            
+            // Tombol "Tambah ke Keranjang" di Halaman Utama & Menu
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', addToCart);
+            });
+
+            // --- Halaman Menu (page-menu) ---
+            document.getElementById('back-from-menu').addEventListener('click', navigateBack);
+
+            // --- Halaman Keranjang (page-cart) ---
+            document.getElementById('back-from-cart').addEventListener('click', navigateBack);
+            document.getElementById('goto-menu-from-cart').addEventListener('click', () => {
+                navigateTo('page-menu');
+            });
+            document.getElementById('goto-payment-btn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showModal('Keranjang Anda kosong. Silakan pesan dulu.');
+                    return;
+                }
+                navigateTo('page-payment');
+            });
+            // Event listener untuk tombol +/- di keranjang
+            cartItemsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('cart-quantity-btn')) {
+                    const itemId = e.target.dataset.id;
+                    const change = parseInt(e.target.dataset.change);
+                    updateCartQuantity(itemId, change);
+                }
+            });
+
+            // ==========================================================
+            // === PENAMBAHAN KODE (Mulai) ===
+            // ==========================================================
+
+            /**
+             * Fungsi untuk menyimpan pesanan ke localStorage sebagai "database"
+             */
+            function simpanPesananKeDatabase() {
+                // 1. Ambil data pelanggan dari form
+                const namaPelanggan = document.getElementById('payment-name').value;
+                const emailPelanggan = document.getElementById('payment-email').value;
+                const totalHarga = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                
+                // 2. Buat objek pesanan baru
+                const pesananBaru = {
+                    id: `ORD-${Date.now()}`, // ID unik berdasarkan waktu
+                    tanggal: new Date().toISOString(), // Tanggal hari ini (PENTING UNTUK GRAFIK)
+                    nama: namaPelanggan,
+                    email: emailPelanggan,
+                    items: cart, // Simpan detail keranjang
+                    totalHarga: totalHarga,
+                    status: 'Baru' // Status untuk dasbor admin
+                };
+
+                // 3. Ambil database lama dari localStorage (jika ada)
+                let semuaPesanan = JSON.parse(localStorage.getItem('semuaPesanan')) || [];
+                
+                // 4. Tambahkan pesanan baru ke database
+                semuaPesanan.push(pesananBaru);
+                
+                // 5. Simpan kembali database yang sudah diupdate ke localStorage
+                localStorage.setItem('semuaPesanan', JSON.stringify(semuaPesanan));
+
+                console.log('Pesanan berhasil disimpan ke localStorage:', pesananBaru);
+                
+                // 6. Kosongkan keranjang
+                cart = [];
+                updateCartSummary();
+            }
+
+            // --- Halaman Pembayaran (page-payment) ---
+            document.getElementById('back-from-payment').addEventListener('click', navigateBack);
+            
+            document.getElementById('goto-qris-btn').addEventListener('click', () => {
+                // Cek form dulu
+                if (document.getElementById('payment-form').checkValidity()) {
+                    // Simpan pesanan SEBELUM pindah ke halaman QRIS
+                    simpanPesananKeDatabase();
+                    navigateTo('page-qris');
+                } else {
+                    showModal('Harap isi semua data (Nama, Ponsel, Email) terlebih dahulu.');
+                }
+            });
+            
+            document.getElementById('pay-cash-btn').addEventListener('click', () => {
+                 if (document.getElementById('payment-form').checkValidity()) {
+                    // Simpan pesanan saat bayar di kasir
+                    simpanPesananKeDatabase();
+                    
+                    showModal('Pesanan Diterima! Silakan tunjukkan pesanan ini ke kasir untuk pembayaran.');
+                    navigateTo('page-main');
+                 } else {
+                    showModal('Harap isi semua data (Nama, Ponsel, Email) terlebih dahulu.');
+                 }
+            });
+            
+            document.getElementById('confirm-payment-btn').addEventListener('click', () => {
+                // Tombol ini mungkin harusnya memilih salah satu metode dulu
+                showModal('Silakan pilih metode pembayaran (Online atau Kasir).');
+            });
+            
+            // ==========================================================
+            // === PENAMBAHAN KODE (Selesai) ===
+            // ==========================================================
+            
+            
+            // --- Halaman QRIS (page-qris) ---
+            document.getElementById('back-from-qris').addEventListener('click', () => {
+                clearInterval(qrisTimerInterval); // Hentikan timer saat kembali
+                navigateBack();
+            });
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groei - Pesanan Masuk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { background-color: #f7f3ef; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #f97316; border-radius: 10px; }
+    </style>
+</head>
+<body class="font-sans flex">
+
+    <aside class="w-64 h-screen bg-white shadow-lg flex flex-col fixed">
+        <div class="p-6 text-center">
+            <h1 class="text-3xl font-bold text-orange-500">Groei</h1>
+        </div>
+        <nav class="flex-1 px-4 py-2 space-y-2">
+            <a href="admin_dashboard.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">
+                <i class="fa-solid fa-chart-pie w-6 text-center"></i>
+                <span class="ml-3">Dashboard</span>
+            </a>
+            <a href="pesanan.html" class="flex items-center px-4 py-3 bg-orange-100 text-orange-600 rounded-lg font-semibold">
+                <i class="fa-solid fa-clipboard-list w-6 text-center"></i>
+                <span class="ml-3">Order</span>
+            </a>
+            <a href="menu.html" class="flex items-center px-4 py-3 text-gray-600 hover:bg-gray-100 rounded-lg font-medium">
+                <i class="fa-solid fa-utensils w-6 text-center"></i>
+                <span class="ml-3">Menu</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="ml-64 flex-1 p-8 overflow-y-auto">
+        
+        <header class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Pesanan Masuk</h1>
+                <p class="text-gray-500">Kelola pesanan pelanggan anda</p>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                        <i class="fa-solid fa-search text-gray-400"></i>
+                    </span>
+                    <input type="text" placeholder="Pencarian" class="w-full pl-10 pr-4 py-2.5 bg-white rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+                <div class="flex items-center gap-3">
+                    <img src="https://placehold.co/40x40/f97316/white?text=A" alt="Admin Avatar" class="w-10 h-10 rounded-full">
+                    <div>
+                        <span class="font-semibold text-gray-700">Admin</span>
+                        <p class="text-sm text-gray-500">Groei Admin</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-5 rounded-xl shadow-md flex items-center gap-4">
+                <div class="p-3 bg-orange-100 rounded-lg">
+                    <i class="fa-solid fa-inbox fa-lg text-orange-500"></i>
+                </div>
+                <div>
+                    <span class="text-sm text-gray-500">Pesanan Baru</span>
+                    <p id="total-pesanan-baru" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-md flex items-center gap-4">
+                <div class="p-3 bg-blue-100 rounded-lg">
+                    <i class="fa-solid fa-hourglass-half fa-lg text-blue-500"></i>
+                </div>
+                <div>
+                    <span class="text-sm text-gray-500">Sedang di proses</span>
+                    <p id="total-diproses" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-md flex items-center gap-4">
+                <div class="p-3 bg-green-100 rounded-lg">
+                    <i class="fa-solid fa-bell-concierge fa-lg text-green-500"></i>
+                </div>
+                <div>
+                    <span class="text-sm text-gray-500">Siap disajikan</span>
+                    <p id="total-siap" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-md flex items-center gap-4">
+                <div class="p-3 bg-gray-100 rounded-lg">
+                    <i class="fa-solid fa-receipt fa-lg text-gray-500"></i>
+                </div>
+                <div>
+                    <span class="text-sm text-gray-500">Total pesanan hari ini</span>
+                    <p id="total-hari-ini" class="text-2xl font-bold text-gray-800">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="flex border-b border-gray-200 mb-6">
+                <button class="px-6 py-3 text-orange-600 border-b-2 border-orange-600 font-semibold">Semua</button>
+                <button class="px-6 py-3 text-gray-500 hover:text-gray-700 font-medium">Pesanan Baru</button>
+                <button class="px-6 py-3 text-gray-500 hover:text-gray-700 font-medium">Diproses</button>
+                <button class="px-6 py-3 text-gray-500 hover:text-gray-700 font-medium">Siap</button>
+                <button class="px-6 py-3 text-gray-500 hover:text-gray-700 font-medium">Selesai</button>
+            </div>
+            
+            <div id="order-list-container" class="space-y-6">
+                <p id="no-orders-msg" class="text-gray-500 text-center col-span-full">Tidak ada pesanan...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Ambil data "database" dari localStorage
+            const semuaPesanan = JSON.parse(localStorage.getItem('semuaPesanan')) || [];
+            
+            console.log('Data pesanan dimuat:', semuaPesanan);
+
+            if (semuaPesanan.length > 0) {
+                document.getElementById('no-orders-msg').style.display = 'none';
+                
+                // 1. Hitung dan Tampilkan Total di Kartu Atas
+                calculateAndDisplayTotals(semuaPesanan);
+                
+                // 2. Tampilkan semua kartu pesanan
+                displayOrderCards(semuaPesanan);
+            }
+        });
+
+        function calculateAndDisplayTotals(pesanan) {
+            // Hitung pesanan baru (status 'Baru')
+            const pesananBaru = pesanan.filter(p => p.status === 'Baru').length;
+            document.getElementById('total-pesanan-baru').textContent = pesananBaru;
+            
+            // Hitung pesanan hari ini
+            const today = new Date().toISOString().slice(0, 10); // 'YYYY-MM-DD'
+            const pesananHariIni = pesanan.filter(p => p.tanggal.slice(0, 10) === today).length;
+            document.getElementById('total-hari-ini').textContent = pesananHariIni;
+
+            // (Simulasi untuk status lain, karena kita belum punya logikanya)
+            document.getElementById('total-diproses').textContent = '0';
+            document.getElementById('total-siap').textContent = '0';
+        }
+
+        function displayOrderCards(pesanan) {
+            const container = document.getElementById('order-list-container');
+            container.innerHTML = ''; // Kosongkan container
+
+            // Tampilkan dari yang terbaru
+            const pesananTerbaru = pesanan.slice().reverse();
+
+            pesananTerbaru.forEach(order => {
+                // Buat daftar item
+                let itemsHtml = '';
+                order.items.forEach(item => {
+                    itemsHtml += `
+                        <div class="flex justify-between items-center text-gray-700">
+                            <span>${item.quantity}x ${item.name}</span>
+                            <span class="font-medium">Rp ${(item.price * item.quantity).toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                });
+
+                // Buat kartu pesanan
+                const cardHtml = `
+                    <div class="bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h2 class="text-xl font-bold text-gray-800">${order.id}</h2>
+                                <p class="text-sm text-gray-500">${new Date(order.tanggal).toLocaleString('id-ID')} - ${order.nama}</p>
+                            </div>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-semibold">
+                                ${order.status}
+                            </span>
+                        </div>
+
+                        <div class="space-y-2 mb-4">
+                            ${itemsHtml}
+                        </div>
+                        
+                        <hr class="my-4">
+
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <span class="text-gray-500">Total:</span>
+                                <p class="text-2xl font-bold text-gray-900">Rp ${order.totalHarga.toLocaleString('id-ID')}</p>
+                            </div>
+                            <button class="px-5 py-2.5 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-600 transition">
+                                Terima Pesanan
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+    </script>
+</body>
+</html>
